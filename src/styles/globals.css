@@ -1,0 +1,354 @@
+/* ==========================================================================
+   DUHLAB CLIENT DASHBOARD - GLOBAL STYLES (v1.0)
+   Theme: "The Control Room" (Dark, Precise, Data-First)
+   ========================================================================== */
+
+/* 1. FONT IMPORTS 
+   (Outfit for Headings, Inter for Data/UI) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+
+/* 2. CSS VARIABLES (THEME CONFIG) */
+:root {
+  /* --- LAYOUT & DIMENSIONS --- */
+  --nav-width: 260px;
+  --header-height: 64px;
+  
+  /* --- COLOR PALETTE --- */
+  
+  /* Backgrounds */
+  --bg-app: #0F172A;        /* Deep Midnight Blue (Main Canvas) */
+  --bg-card: #1E293B;       /* Slate 800 (Card Surface) */
+  --bg-sidebar: #020617;    /* Almost Black (Navigation) */
+  --bg-input: #0F172A;      /* Input Fields */
+  
+  /* Brand Accents */
+  --brand-blue: #3B82F6;    /* Electric Blue (Primary Action) */
+  --brand-blue-hover: #2563EB; 
+  --brand-yellow: #FACC15;  /* Duhlab Yellow (Highlights/Alerts) */
+  --brand-purple: #8B5CF6;  /* Secondary Accent */
+
+  /* Text Colors */
+  --text-primary: #F8FAFC;  /* Pure White (Headings) */
+  --text-secondary: #94A3B8;/* Slate 400 (Body/Labels) */
+  --text-muted: #64748B;    /* Slate 500 (Disabled/Placeholder) */
+
+  /* Borders & Dividers */
+  --border-subtle: #334155; /* Slate 700 (Card Borders) */
+  --border-focus: #3B82F6;  /* Blue (Active Inputs) */
+
+  /* Status Colors (Data Vis) */
+  --status-success: #10B981; /* Emerald */
+  --status-danger: #EF4444;  /* Red */
+  --status-warning: #F59E0B; /* Amber */
+  --status-neutral: #64748B; /* Grey */
+
+  /* Chart Colors (Visualization Palette) */
+  --chart-1: #3B82F6;       /* Blue */
+  --chart-2: #8B5CF6;       /* Purple */
+  --chart-3: #06B6D4;       /* Cyan */
+  --chart-highlight: #FACC15; /* Yellow (Selection) */
+
+  /* --- TYPOGRAPHY --- */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* --- SPACING & SHAPE --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;   /* Standard Buttons/Inputs */
+  --radius-lg: 12px;  /* Cards (Tighter than consumer app) */
+  
+  /* --- SHADOWS --- */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 15px rgba(59, 130, 246, 0.15); /* Subtle Blue Glow */
+  --shadow-pop: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   3. BASE RESETS
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-size: 14px; /* Standard dashboard size */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  margin-top: 0;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+/* ==========================================================================
+   4. LAYOUT COMPONENTS
+   ========================================================================== */
+
+/* The Main Wrapper (Sidebar + Content) */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Fixed Sidebar */
+.sidebar {
+  width: var(--nav-width);
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  position: fixed;
+  height: 100vh;
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+/* Main Content Area */
+.main-content {
+  margin-left: var(--nav-width);
+  flex: 1;
+  padding: 32px;
+  background-color: var(--bg-app);
+  min-height: 100vh;
+}
+
+/* Grid System (12 Column) */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* ==========================================================================
+   5. UI COMPONENTS (CARDS, BUTTONS, TABLES)
+   ========================================================================== */
+
+/* --- CARD --- */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--border-focus); /* Blue border on hover */
+  box-shadow: var(--shadow-glow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  gap: 8px; /* Space between icon and text */
+}
+
+.btn-primary {
+  background-color: var(--brand-blue);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-blue-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- DATA TABLES --- */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* Handle wide tables */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  text-align: left;
+  color: var(--text-secondary); /* #64748B */
+  background-color: var(--bg-card); /* Sticky header support if needed */
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.data-table td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.data-table tr:hover td {
+  background-color: rgba(59, 130, 246, 0.08); /* Faint blue highlight */
+}
+
+/* Use this class for numeric columns to align decimals */
+.tabular-nums {
+  font-family: 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* --- BADGES / STATUS PILLS --- */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  line-height: 1;
+}
+
+.badge-blue {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--brand-blue);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-yellow {
+  background-color: rgba(250, 204, 21, 0.1);
+  color: var(--brand-yellow);
+  border: 1px solid rgba(250, 204, 21, 0.2);
+}
+
+.badge-green {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--status-success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.badge-red {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--status-danger);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ==========================================================================
+   6. METRIC STATS (BIG NUMBERS)
+   ========================================================================== */
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.stat-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-change.positive { color: var(--status-success); }
+.stat-change.negative { color: var(--status-danger); }
+
+/* ==========================================================================
+   7. UTILITIES
+   ========================================================================== */
+
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-secondary); }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.w-full { width: 100%; }
+
+/* Skeleton Loading Animation */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, #293548 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
